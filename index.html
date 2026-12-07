@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#5A1424" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nakshatra" />
+  <title>Nakshatra Jewellers — Digital Catalogue | Chopda</title>
+
+  <!-- Inline PWA App Icon & Manifest Injection for Native One-Tap Install -->
+  <script>
+    (function setupPWA() {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#5A1424"/><rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#C6A467" stroke-width="12" stroke-opacity="0.5"/><path d="M256 76L304 214L448 224L336 316L372 456L256 378L140 456L176 316L64 224L208 214L256 76Z" fill="#E6D2AC"/></svg>`;
+      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+
+      const linkIcon = document.createElement('link');
+      linkIcon.rel = 'icon';
+      linkIcon.type = 'image/svg+xml';
+      linkIcon.href = iconUrl;
+      document.head.appendChild(linkIcon);
+
+      const appleIcon = document.createElement('link');
+      appleIcon.rel = 'apple-touch-icon';
+      appleIcon.href = iconUrl;
+      document.head.appendChild(appleIcon);
+
+      const manifest = {
+        name: 'Nakshatra Jewellers — Chopda',
+        short_name: 'Nakshatra',
+        description: 'Official Digital Jewellery Catalogue & Live Metal Rates for Nakshatra Jewellers, Chopda.',
+        start_url: window.location.origin + '/',
+        scope: window.location.origin + '/',
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#FAF7F2',
+        theme_color: '#5A1424',
+        icons: [
+          {
+            src: iconUrl,
+            sizes: '192x192 512x512',
+            type: 'image/svg+xml',
+            purpose: 'any maskable'
+          }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = URL.createObjectURL(manifestBlob);
+      document.head.appendChild(manifestLink);
+
+      if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+        const swCode = `
+          self.addEventListener('install', (e) => self.skipWaiting());
+          self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+          self.addEventListener('fetch', (e) => {
+            e.respondWith(fetch(e.request).catch(() => new Response('Offline')));
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: {
+              DEFAULT: '#5A1424',
+              dark: '#3F0C18',
+              light: '#7A1E33'
+            },
+            cream: '#FAF7F2',
+            champagne: {
+              DEFAULT: '#C6A467',
+              dark: '#9E7D43',
+              light: '#E6D2AC'
+            },
+            charcoal: '#222222',
+            blush: '#F497A9'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 8px 24px -6px rgba(90, 20, 36, 0.08)',
+            nav: '0 -6px 24px -4px rgba(90, 20, 36, 0.09)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #222222;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translate3d(0, 12px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes heartPop {
+      0% { transform: scale3d(1, 1, 1); }
+      50% { transform: scale3d(1.22, 1.22, 1); }
+      100% { transform: scale3d(1, 1, 1); }
+    }
+    .heart-pop {
+      animation: heartPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .botanical-bg-layer {
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .glass-card {
+      background-color: rgba(255, 253, 249, 0.94);
+    }
+    .header-blur {
+      background-color: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .nav-blur {
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .product-card-opt {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card-opt:active {
+      transform: scale3d(0.985, 0.985, 1);
+    }
+    .gpu-btn {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.14s ease, color 0.14s ease;
+    }
+    .gpu-btn:active {
+      transform: scale3d(0.97, 0.97, 1);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 relative selection:bg-burgundy selection:text-white">
+
+  <!-- Artistic Sweeping Cherry Blossom Tree Fixed Background -->
+  <div class="botanical-bg-layer fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" class="w-full h-full opacity-95">
+      <defs>
+        <radialGradient id="creamAura" cx="50%" cy="35%" r="70%">
+          <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#F7EFE4" stop-opacity="0.3" />
+        </radialGradient>
+        <g id="sakura-flower">
+          <path d="M0,-14 C5,-14 9,-7 4,-2 C9,-4 15,0 13,5 C11,10 4,9 1,4 C3,10 -1,15 -6,13 C-11,11 -9,4 -3,1 C-9,3 -14,-1 -13,-6 C-11,-11 -4,-9 -1,-3 C-3,-9 -2,-14 0,-14 Z" fill="#F497A9" opacity="0.78" />
+          <path d="M0,-9 C3,-9 6,-4 2,-1 C6,-2 9,0 8,3 C7,6 2,6 1,2 C2,6 -1,9 -4,8 C-7,7 -6,2 -2,1 C-6,2 -9,-1 -8,-4 C-7,-7 -2,-6 -1,-2 C-2,-6 -1,-9 0,-9 Z" fill="#FBC4CE" opacity="0.85" />
+          <circle cx="0" cy="0" r="2.2" fill="#C6A467" />
+        </g>
+        <g id="sakura-flower-soft">
+          <path d="M0,-11 C4,-11 7,-5 3,-1 C7,-3 12,0 10,4 C9,8 3,7 1,3 C2,8 -1,12 -5,10 C-9,9 -7,3 -2,1 C-7,2 -11,-1 -10,-5 C-9,-9 -3,-7 -1,-2 C-2,-7 -1,-11 0,-11 Z" fill="#F7B3C1" opacity="0.65" />
+          <circle cx="0" cy="0" r="1.6" fill="#D9B779" />
+        </g>
+        <path id="falling-petal" d="M0,-7 C4,-4 5,2 0,7 C-5,2 -4,-4 0,-7 Z" fill="#F497A9" opacity="0.68" />
+        <path id="sage-leaf" d="M0,0 C5,-5 13,-4 16,0 C13,4 5,5 0,0 Z" fill="#8FA88B" opacity="0.68" />
+      </defs>
+
+      <rect width="800" height="1200" fill="url(#creamAura)" />
+
+      <!-- Sweeping Artistic Cherry Blossom Tree Trunk & Branches -->
+      <g opacity="0.46">
+        <path d="M95,1200 C105,1040 130,920 118,790 C106,670 72,580 112,460 C145,360 225,295 320,245 C405,200 495,185 615,155 C515,198 425,222 342,272 C255,325 182,395 154,492 C122,602 162,695 172,815 C184,945 162,1070 175,1200 Z" fill="#5D473E" />
+        <path d="M126,560 C185,510 275,495 375,465 C465,438 545,395 645,355 C555,412 475,455 385,488 C295,520 205,535 144,585 Z" fill="#5D473E" />
+        <path d="M138,425 C115,345 142,255 215,185 C270,132 345,102 425,82 C355,115 288,148 238,202 C175,268 152,352 162,432 Z" fill="#5D473E" />
+        <path d="M268,312 C335,288 415,292 495,275 C565,260 632,232 705,205 C638,244 570,275 498,294 C422,314 345,314 282,334 Z" fill="#5D473E" />
+        <path d="M108,495 C68,455 32,435 -10,418 C35,425 75,442 115,478 Z" fill="#5D473E" />
+        <path d="M415,462 C475,478 542,475 612,455 C548,488 478,494 405,476 Z" fill="#5D473E" />
+        <path d="M210,198 C192,148 168,112 135,82 C174,104 202,140 224,190 Z" fill="#5D473E" />
+      </g>
+
+      <!-- Sage Leaves Along Branches -->
+      <use href="#sage-leaf" transform="translate(220,185) rotate(-32)" />
+      <use href="#sage-leaf" transform="translate(345,108) rotate(-18)" />
+      <use href="#sage-leaf" transform="translate(495,188) rotate(-12)" />
+      <use href="#sage-leaf" transform="translate(612,158) rotate(-25)" />
+      <use href="#sage-leaf" transform="translate(375,468) rotate(-15)" />
+      <use href="#sage-leaf" transform="translate(545,398) rotate(-28)" />
+      <use href="#sage-leaf" transform="translate(495,278) rotate(-10)" />
+      <use href="#sage-leaf" transform="translate(642,232) rotate(-22)" />
+      <use href="#sage-leaf" transform="translate(65,445) rotate(-155)" />
+
+      <!-- Blossom Clusters Across Canopy -->
+      <use href="#sakura-flower" transform="translate(135,84) scale(1.05)" />
+      <use href="#sakura-flower-soft" transform="translate(168,118) scale(0.95)" />
+      <use href="#sakura-flower" transform="translate(215,184) scale(1.15)" />
+      <use href="#sakura-flower" transform="translate(268,142) scale(1.0)" />
+      <use href="#sakura-flower-soft" transform="translate(315,112) scale(1.1)" />
+      <use href="#sakura-flower" transform="translate(375,92) scale(1.15)" />
+      <use href="#sakura-flower-soft" transform="translate(426,82) scale(0.95)" />
+
+      <use href="#sakura-flower" transform="translate(325,245) scale(1.1)" />
+      <use href="#sakura-flower-soft" transform="translate(388,215) scale(1.15)" />
+      <use href="#sakura-flower" transform="translate(455,196) scale(1.05)" />
+      <use href="#sakura-flower" transform="translate(525,178) scale(1.2)" />
+      <use href="#sakura-flower-soft" transform="translate(585,162) scale(1.0)" />
+      <use href="#sakura-flower" transform="translate(625,152) scale(1.1)" />
+
+      <use href="#sakura-flower-soft" transform="translate(352,296) scale(1.0)" />
+      <use href="#sakura-flower" transform="translate(425,288) scale(1.15)" />
+      <use href="#sakura-flower" transform="translate(505,272) scale(1.1)" />
+      <use href="#sakura-flower-soft" transform="translate(578,252) scale(1.15)" />
+      <use href="#sakura-flower" transform="translate(652,226) scale(1.05)" />
+      <use href="#sakura-flower-soft" transform="translate(706,204) scale(0.95)" />
+
+      <use href="#sakura-flower" transform="translate(212,512) scale(1.1)" />
+      <use href="#sakura-flower-soft" transform="translate(285,492) scale(1.05)" />
+      <use href="#sakura-flower" transform="translate(365,468) scale(1.2)" />
+      <use href="#sakura-flower" transform="translate(445,442) scale(1.1)" />
+      <use href="#sakura-flower-soft" transform="translate(525,408) scale(1.15)" />
+      <use href="#sakura-flower" transform="translate(598,375) scale(1.05)" />
+      <use href="#sakura-flower-soft" transform="translate(648,354) scale(0.95)" />
+      <use href="#sakura-flower" transform="translate(515,478) scale(1.0)" />
+      <use href="#sakura-flower-soft" transform="translate(595,460) scale(1.05)" />
+
+      <use href="#sakura-flower" transform="translate(32,435) scale(1.1)" />
+      <use href="#sakura-flower-soft" transform="translate(78,465) scale(1.0)" />
+      <use href="#sakura-flower" transform="translate(115,345) scale(1.05)" />
+
+      <!-- Drifting Sakura Petals -->
+      <use href="#falling-petal" transform="translate(290,375) rotate(28)" />
+      <use href="#falling-petal" transform="translate(475,345) rotate(-35) scale(1.1)" />
+      <use href="#falling-petal" transform="translate(680,295) rotate(42)" />
+      <use href="#falling-petal" transform="translate(540,545) rotate(-22) scale(0.95)" />
+      <use href="#falling-petal" transform="translate(340,625) rotate(55)" />
+      <use href="#falling-petal" transform="translate(660,645) rotate(-40) scale(1.1)" />
+      <use href="#falling-petal" transform="translate(245,760) rotate(24)" />
+      <use href="#falling-petal" transform="translate(590,820) rotate(-30) scale(1.05)" />
+      <use href="#falling-petal" transform="translate(420,940) rotate(38)" />
+      <use href="#falling-petal" transform="translate(705,980) rotate(-25)" />
+      <use href="#falling-petal" transform="translate(285,1060) rotate(48)" />
+
+      <!-- Fallen Blossoms Along Base -->
+      <use href="#sakura-flower-soft" transform="translate(75,1175) scale(0.95)" />
+      <use href="#sakura-flower" transform="translate(118,1182) scale(1.05)" />
+      <use href="#sakura-flower-soft" transform="translate(168,1185) scale(0.9)" />
+      <use href="#sakura-flower" transform="translate(215,1178) scale(1.0)" />
+      <use href="#sakura-flower-soft" transform="translate(275,1186) scale(0.85)" />
+      <use href="#sakura-flower-soft" transform="translate(540,1184) scale(0.9)" />
+      <use href="#sakura-flower" transform="translate(615,1180) scale(0.95)" />
+    </svg>
+  </div>
+
+  <!-- Main Content Wrapper -->
+  <div class="relative z-10">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 header-blur border-b border-burgundy/10 shadow-xs">
+      <div class="max-w-3xl mx-auto px-4 pt-3 pb-2.5">
+
+        <!-- Brand Title Row (Tap Star Logo 5 times quickly to open hidden Owner Mode) -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="handleSecretLogoTap()"
+            aria-label="Nakshatra Jewellers Emblem"
+            class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-burgundy flex items-center justify-center text-champagne-light shadow-sm shrink-0 border border-champagne/40 select-none active:scale-95 transition">
+            <svg viewBox="0 0 36 36" class="w-7 h-7 fill-current" aria-hidden="true">
+              <path d="M18 3L21.6 13.4L32.5 14.2L24.1 21.1L26.8 31.8L18 25.9L9.2 31.8L11.9 21.1L3.5 14.2L14.4 13.4L18 3Z" />
+            </svg>
+          </button>
+          <div class="min-w-0 flex-1">
+            <h1 class="font-serif text-[27px] sm:text-4xl font-bold tracking-tight text-burgundy leading-none truncate">
+              Nakshatra Jewellers
+            </h1>
+            <p class="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase text-champagne-dark mt-1">
+              Chopda • Since 2013
+            </p>
+          </div>
+        </div>
+
+        <!-- Utility Row: Search Bar + Saved Shortlist -->
+        <div class="mt-2.5 flex items-center gap-2">
+          <div class="relative flex-1 min-w-0">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-burgundy/50 text-xs"></i>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Search necklaces, kada, silver 925..."
+              oninput="handleSearch(this.value)"
+              class="w-full pl-9 pr-8 py-2 rounded-xl bg-white/95 border border-burgundy/15 text-xs sm:text-sm text-charcoal placeholder:text-stone-400 focus:outline-none focus:border-burgundy transition"
+            />
+            <button
+              id="clear-search-btn"
+              onclick="clearSearch()"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-burgundy text-xs p-1"
+              aria-label="Clear search">
+              <i class="fa-solid fa-circle-xmark"></i>
+            </button>
+          </div>
+
+          <!-- Saved Shortlist Pill -->
+          <button
+            onclick="switchTab('wishlist')"
+            aria-label="Saved Shortlist"
+            class="gpu-btn relative h-9 px-3 rounded-xl bg-white/95 border border-burgundy/15 flex items-center justify-center gap-1.5 text-burgundy shadow-2xs shrink-0">
+            <i class="fa-regular fa-heart text-sm"></i>
+            <span class="hidden sm:inline text-xs font-semibold">Saved</span>
+            <span id="header-wish-badge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-burgundy text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Gold & Silver Rate Ticker Strip (Per 10 Grams) -->
+      <div class="bg-burgundy text-cream border-t border-champagne/25">
+        <div class="max-w-3xl mx-auto px-4 py-1.5 flex items-center justify-between text-[11px] sm:text-xs">
+          <div class="flex items-center gap-2.5 sm:gap-4 overflow-x-auto no-scrollbar whitespace-nowrap">
+            <span class="inline-flex items-center gap-1.5 font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne animate-pulse"></span>
+              <span class="text-champagne-light">Gold:</span>
+              <strong id="ticker-gold" class="font-semibold">₹78,500</strong><span class="text-cream/70">/10g</span>
+            </span>
+            <span class="text-cream/30">|</span>
+            <span class="inline-flex items-center gap-1 font-medium">
+              <span class="text-champagne-light">Silver:</span>
+              <strong id="ticker-silver" class="font-semibold">₹940</strong><span class="text-cream/70">/10g</span>
+            </span>
+            <span class="text-cream/30 hidden sm:inline">|</span>
+            <span class="hidden sm:inline-flex items-center gap-1 font-medium">
+              <span class="text-champagne-light">Silver 925:</span>
+              <strong id="ticker-silver925" class="font-semibold">₹1,100</strong><span class="text-cream/70">/10g</span>
+            </span>
+          </div>
+          <button onclick="switchTab('rates')" class="text-champagne-light hover:text-white underline underline-offset-2 font-medium shrink-0 ml-2">
+            Rates <i class="fa-solid fa-chevron-right text-[9px] ml-0.5"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main class="max-w-3xl mx-auto px-4 pt-4">
+
+      <!-- ==================== TAB 1: CATALOGUE ==================== -->
+      <section id="tab-home" class="space-y-5 animate-fade-up">
+
+        <!-- Hidden Owner Admin Quick Action Bar (Appears only after 5-tap logo gesture + PIN 230104) -->
+        <div id="owner-admin-bar" class="hidden glass-card border border-burgundy/25 rounded-2xl p-3.5 shadow-card space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-burgundy text-champagne-light flex items-center justify-center">
+                <i class="fa-solid fa-crown text-sm"></i>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-burgundy">Owner Showroom Mode Active</p>
+                <p class="text-[11px] text-stone-500">Manage live rates, ornaments & model views</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+              <button onclick="openRatesModal()" class="gpu-btn px-3 py-2 rounded-xl bg-cream border border-burgundy/20 text-burgundy text-xs font-semibold">
+                <i class="fa-solid fa-indian-rupee-sign mr-1"></i>Edit Rates
+              </button>
+              <button onclick="openPinSettingsModal()" class="gpu-btn px-3 py-2 rounded-xl bg-cream border border-burgundy/20 text-burgundy text-xs font-semibold">
+                <i class="fa-solid fa-key mr-1"></i>PIN
+              </button>
+              <button onclick="openAddProductModal()" class="gpu-btn px-3.5 py-2 rounded-xl bg-burgundy text-white text-xs font-semibold shadow-sm">
+                <i class="fa-solid fa-plus mr-1"></i>Add Jewellery
+              </button>
+              <button onclick="lockOwnerMode()" class="gpu-btn px-3 py-2 rounded-xl bg-stone-100 text-stone-700 text-xs font-semibold">
+                <i class="fa-solid fa-lock mr-1"></i>Lock
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Collection Banner -->
+        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-burgundy via-burgundy-dark to-[#2A0710] text-cream p-5 sm:p-7 shadow-card border border-champagne/30">
+          <div class="relative z-10 max-w-[82%] sm:max-w-[70%] space-y-2.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-champagne/20 border border-champagne/40 text-champagne-light text-[10px] font-semibold tracking-wider uppercase">
+              Chopda Signature Collection
+            </span>
+            <h2 class="font-serif text-2xl sm:text-4xl font-bold leading-tight">
+              Timeless Gold & Silver Artistry
+            </h2>
+            <p class="text-xs sm:text-sm text-cream/85 leading-relaxed">
+              Handcrafted bridal sets, signature screw kadas, and pure silverware curated for Chopda since 2013.
+            </p>
+            <div class="pt-1 flex flex-wrap gap-2">
+              <button onclick="filterByCategory('Bridal')" class="gpu-btn px-4 py-2 rounded-xl bg-champagne text-burgundy-dark font-bold text-xs shadow-sm">
+                Explore Bridal
+              </button>
+              <button onclick="switchTab('rates')" class="gpu-btn px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-cream border border-white/20 font-medium text-xs">
+                View Live Rates
+              </button>
+            </div>
+          </div>
+          <div class="absolute -right-6 -bottom-8 w-44 h-44 sm:w-56 sm:h-56 rounded-full border-[14px] border-champagne/15 pointer-events-none"></div>
+          <div class="absolute right-4 top-4 text-champagne/30 text-3xl sm:text-5xl pointer-events-none">
+            <i class="fa-solid fa-spa"></i>
+          </div>
+        </div>
+
+        <!-- Horizontal Scrollable Category Pills -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-burgundy/80">Browse Collections</h3>
+            <span id="product-count" class="text-[11px] font-medium text-stone-500">0 designs</span>
+          </div>
+          <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <!-- 2-Column Mobile Product Grid -->
+        <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4"></div>
+
+        <!-- Empty Search State -->
+        <div id="empty-state" class="hidden glass-card rounded-3xl p-8 text-center border border-burgundy/10 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-burgundy/10 text-burgundy mx-auto flex items-center justify-center text-xl">
+            <i class="fa-solid fa-gem"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-burgundy">No matching designs found</h3>
+          <p class="text-xs text-stone-500 max-w-xs mx-auto">Try searching with another ornament name, SKU, or switch back to all collections.</p>
+          <button onclick="resetFilters()" class="gpu-btn px-4 py-2 rounded-xl bg-burgundy text-white text-xs font-semibold">
+            View All Jewellery
+          </button>
+        </div>
+
+        <!-- Custom Order WhatsApp Banner -->
+        <div class="glass-card rounded-3xl p-5 border border-champagne/40 shadow-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-champagne-dark">Bespoke Showroom Service</span>
+            <h3 class="font-serif text-xl font-bold text-burgundy">Have a Custom Design in Mind?</h3>
+            <p class="text-xs text-stone-600">Share any reference photo with our Chopda showroom team for custom crafting in Gold, Silver, or Silver 925.</p>
+          </div>
+          <button
+            type="button"
+            onclick="triggerWhatsAppFlow('Namaste Nakshatra Jewellers, I would like to inquire about a custom jewellery design.', 'Custom Design Inquiry')"
+            class="gpu-btn px-4 py-2.5 rounded-xl bg-burgundy text-white text-xs font-semibold flex items-center gap-2 shrink-0 shadow-sm">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            Chat on WhatsApp
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: LIVE RATES DESK ==================== -->
+      <section id="tab-rates" class="hidden space-y-4 animate-fade-up">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-champagne-dark">Daily Board Desk</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy">Live Metal Rates</h2>
+            <p class="text-xs text-stone-500 mt-0.5">Showroom reference rates per 10 grams</p>
+          </div>
+          <button id="rates-tab-edit-btn" onclick="openRatesModal()" class="hidden gpu-btn px-3.5 py-2 rounded-xl bg-burgundy text-white text-xs font-semibold shadow-sm shrink-0">
+            <i class="fa-solid fa-pen-to-square mr-1"></i>Edit Rates
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="glass-card border border-amber-200/90 rounded-3xl p-4 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-900">Gold</span>
+              <i class="fa-solid fa-coins text-champagne-dark"></i>
+            </div>
+            <p id="rates-tab-gold" class="font-serif text-3xl font-bold text-burgundy mt-2">₹78,500</p>
+            <p class="text-[11px] text-stone-500 mt-0.5">per 10 grams</p>
+          </div>
+
+          <div class="glass-card border border-stone-200 rounded-3xl p-4 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-stone-700">Silver</span>
+              <i class="fa-solid fa-sparkles text-stone-500"></i>
+            </div>
+            <p id="rates-tab-silver" class="font-serif text-3xl font-bold text-burgundy mt-2">₹940</p>
+            <p class="text-[11px] text-stone-500 mt-0.5">per 10 grams</p>
+          </div>
+
+          <div class="glass-card border border-slate-300/90 rounded-3xl p-4 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-800">Silver 925</span>
+              <i class="fa-solid fa-gem text-slate-600"></i>
+            </div>
+            <p id="rates-tab-silver925" class="font-serif text-3xl font-bold text-burgundy mt-2">₹1,100</p>
+            <p class="text-[11px] text-stone-500 mt-0.5">per 10 grams</p>
+          </div>
+        </div>
+
+        <!-- Quick Weight Estimator -->
+        <div class="glass-card rounded-3xl p-5 border border-burgundy/15 shadow-card space-y-3.5">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-burgundy">Quick Weight Price Estimator</h3>
+            <p class="text-xs text-stone-500">Preview an estimated price range for any weight in Gold, Silver, or Silver 925</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-charcoal mb-1">Metal</label>
+              <select id="estimator-metal" onchange="updateWeightEstimator()" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:border-burgundy">
+                <option value="Gold">Gold</option>
+                <option value="Silver">Silver</option>
+                <option value="Silver 925">Silver 925</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-charcoal mb-1">Net Weight (grams)</label>
+              <input id="estimator-weight" type="number" step="0.1" min="0.1" value="10" oninput="updateWeightEstimator()" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:border-burgundy" />
+            </div>
+          </div>
+
+          <div class="bg-cream rounded-2xl p-4 border border-burgundy/10 flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-stone-600">Estimated Price Range</span>
+            <span id="estimator-output" class="text-sm sm:text-base font-bold text-burgundy">₹84,780 to ₹87,920</span>
+          </div>
+        </div>
+
+        <!-- Collections Quick Jump -->
+        <div class="glass-card rounded-3xl p-5 border border-burgundy/15 shadow-card space-y-3">
+          <h3 class="font-serif text-xl font-bold text-burgundy">Browse by Collection</h3>
+          <div id="categories-directory-grid" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: SAVED SHORTLIST ==================== -->
+      <section id="tab-wishlist" class="hidden space-y-4 animate-fade-up">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-champagne-dark">Personal Selection</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy">Saved Shortlist</h2>
+          </div>
+          <button id="share-wishlist-btn" onclick="shareWishlistWhatsApp()" class="hidden gpu-btn px-3.5 py-2 rounded-xl bg-burgundy text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+            <i class="fa-brands fa-whatsapp"></i>
+            Send Shortlist
+          </button>
+        </div>
+        <div id="wishlist-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4"></div>
+        <div id="wishlist-empty" class="glass-card rounded-3xl p-8 text-center border border-burgundy/10 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-500 mx-auto flex items-center justify-center text-xl">
+            <i class="fa-regular fa-heart"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-burgundy">Your shortlist is empty</h3>
+          <p class="text-xs text-stone-500 max-w-xs mx-auto">Tap the heart icon on any ornament to save pieces for your Chopda showroom visit.</p>
+          <button onclick="switchTab('home')" class="gpu-btn px-4 py-2 rounded-xl bg-burgundy text-white text-xs font-semibold">
+            Explore Catalogue
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: SHOWROOM INFO ==================== -->
+      <section id="tab-showroom" class="hidden space-y-4 animate-fade-up">
+        <div class="glass-card rounded-3xl p-5 sm:p-6 border border-burgundy/15 shadow-card space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-2xl bg-burgundy text-champagne-light flex items-center justify-center text-2xl shadow-sm shrink-0">
+              <i class="fa-solid fa-gem"></i>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-champagne-dark">Established 10 October 2013</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy leading-tight mt-0.5">Nakshatra Jewellers</h2>
+              <p class="text-xs text-stone-600">Chopda, District Jalgaon, Maharashtra</p>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Founded on October 10, 2013 in Chopda, Jalgaon district, Nakshatra Jewellers is co-owned by Nitin Pandharinath Ahirrao and Arnav Nitin Ahirrao alongside a dedicated four-person showroom team serving families across Khandesh with Gold, Silver, and Silver 925 jewellery.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="bg-cream rounded-2xl p-3.5 border border-burgundy/10">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-champagne-dark">Co-Owners & Team</p>
+              <p class="text-xs font-bold text-charcoal mt-1">Nitin Pandharinath Ahirrao</p>
+              <p class="text-xs font-bold text-charcoal">Arnav Nitin Ahirrao</p>
+              <p class="text-[11px] text-stone-500 mt-1">4-Member Dedicated Showroom Team</p>
+            </div>
+            <div class="bg-cream rounded-2xl p-3.5 border border-burgundy/10">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-champagne-dark">Location & Timings</p>
+              <p class="text-xs font-bold text-charcoal mt-1">Chopda, Dist. Jalgaon, Maharashtra</p>
+              <p class="text-xs text-charcoal mt-0.5">Tue – Sun: 10:30 AM – 8:30 PM</p>
+              <p class="text-[11px] text-stone-500">Monday Weekly Holiday</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <a href="tel:+917020140155" class="gpu-btn flex-1 py-3 px-4 rounded-xl bg-burgundy text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-sm">
+              <i class="fa-solid fa-phone"></i>
+              Call Showroom
+            </a>
+            <button
+              type="button"
+              onclick="triggerWhatsAppFlow('Namaste Nakshatra Jewellers, I would like to plan a visit to your Chopda showroom.', 'Showroom Visit Inquiry')"
+              class="gpu-btn flex-1 py-3 px-4 rounded-xl border border-burgundy text-burgundy text-xs font-semibold flex items-center justify-center gap-2">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+              WhatsApp Desk
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky 4-Tab Mobile Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 nav-blur border-t border-burgundy/15 shadow-nav">
+      <div class="max-w-3xl mx-auto grid grid-cols-4 h-16">
+        <button onclick="switchTab('home')" data-nav="home" class="nav-btn flex flex-col items-center justify-center gap-1 text-burgundy font-bold">
+          <i class="fa-solid fa-gem text-base"></i>
+          <span class="text-[10px]">Catalogue</span>
+        </button>
+        <button onclick="switchTab('rates')" data-nav="rates" class="nav-btn flex flex-col items-center justify-center gap-1 text-stone-400 font-medium">
+          <i class="fa-solid fa-coins text-base"></i>
+          <span class="text-[10px]">Rates</span>
+        </button>
+        <button onclick="switchTab('wishlist')" data-nav="wishlist" class="nav-btn relative flex flex-col items-center justify-center gap-1 text-stone-400 font-medium">
+          <i class="fa-regular fa-heart text-base"></i>
+          <span class="text-[10px]">Shortlist</span>
+          <span id="nav-wish-badge" class="hidden absolute top-2 right-1/4 w-4 h-4 rounded-full bg-burgundy text-white text-[9px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <button onclick="switchTab('showroom')" data-nav="showroom" class="nav-btn flex flex-col items-center justify-center gap-1 text-stone-400 font-medium">
+          <i class="fa-solid fa-store text-base"></i>
+          <span class="text-[10px]">Showroom</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- ==================== MODAL 1: PRODUCT QUICK VIEW DRAWER ==================== -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="product-modal-content" class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl max-h-[92vh] overflow-y-auto animate-fade-up"></div>
+  </div>
+
+  <!-- ==================== MODAL 2: HIDDEN OWNER PIN GATE ==================== -->
+  <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-sm rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 animate-fade-up">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-champagne-dark">Restricted Access</span>
+          <h3 class="font-serif text-2xl font-bold text-burgundy">Owner Verification</h3>
+        </div>
+        <button onclick="closeModal('pin-modal')" aria-label="Close" class="w-9 h-9 rounded-full bg-stone-100 text-charcoal flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-stone-500">
+        Enter your showroom security PIN to continue.
+      </p>
+
+      <form onsubmit="verifyOwnerPin(event)" class="space-y-3">
+        <div>
+          <input
+            id="owner-pin-input"
+            type="password"
+            inputmode="numeric"
+            maxlength="6"
+            pattern="[0-9]{4,6}"
+            placeholder="••••••"
+            required
+            class="w-full px-4 py-3 rounded-xl border border-stone-300 text-center text-xl font-bold tracking-[0.4em] text-burgundy focus:outline-none focus:border-burgundy" />
+          <p id="pin-error-msg" class="hidden text-[11px] font-semibold text-rose-600 mt-1.5 text-center">
+            Incorrect PIN. Please try again.
+          </p>
+        </div>
+
+        <button type="submit" class="gpu-btn w-full py-3 rounded-xl bg-burgundy text-white text-xs font-bold shadow-sm">
+          Unlock Owner Mode
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: CHANGE OWNER PIN MODAL ==================== -->
+  <div id="pin-settings-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-sm rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 animate-fade-up">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-champagne-dark">Security Settings</span>
+          <h3 class="font-serif text-2xl font-bold text-burgundy">Change Owner PIN</h3>
+        </div>
+        <button onclick="closeModal('pin-settings-modal')" aria-label="Close" class="w-9 h-9 rounded-full bg-stone-100 text-charcoal flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveNewOwnerPin(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-charcoal mb-1">New Numeric PIN (4 to 6 digits)</label>
+          <input
+            id="new-owner-pin-input"
+            type="password"
+            inputmode="numeric"
+            maxlength="6"
+            pattern="[0-9]{4,6}"
+            placeholder="••••••"
+            required
+            class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-center text-lg font-bold tracking-[0.4em] text-burgundy focus:outline-none focus:border-burgundy" />
+        </div>
+
+        <button type="submit" class="gpu-btn w-full py-3 rounded-xl bg-burgundy text-white text-xs font-bold shadow-sm">
+          Save New PIN
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: LIVE RATES EDITOR MODAL ==================== -->
+  <div id="rates-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 animate-fade-up">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-champagne-dark">Live Board Desk</span>
+          <h3 class="font-serif text-2xl font-bold text-burgundy">Metal Rates (per 10g)</h3>
+        </div>
+        <button onclick="closeModal('rates-modal')" aria-label="Close" class="w-9 h-9 rounded-full bg-stone-100 text-charcoal flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-stone-500">
+        Updating any rate automatically recalculates the estimated price range across all catalogue ornaments.
+      </p>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-charcoal mb-1">Gold Rate (₹ per 10 grams)</label>
+          <input id="input-rate-gold" type="number" step="10" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-semibold focus:outline-none focus:border-burgundy" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-charcoal mb-1">Silver Rate (₹ per 10 grams)</label>
+          <input id="input-rate-silver" type="number" step="5" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-semibold focus:outline-none focus:border-burgundy" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-charcoal mb-1">Silver 925 Rate (₹ per 10 grams)</label>
+          <input id="input-rate-silver925" type="number" step="5" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-semibold focus:outline-none focus:border-burgundy" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-2">
+        <button onclick="closeModal('rates-modal')" class="gpu-btn py-3 rounded-xl border border-stone-300 text-stone-600 text-xs font-semibold">
+          Cancel
+        </button>
+        <button onclick="saveRates()" class="gpu-btn py-3 rounded-xl bg-burgundy text-white text-xs font-semibold shadow-sm">
+          Apply Live Rates
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: ADD NEW JEWELLERY MODAL ==================== -->
+  <div id="add-product-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto space-y-4 animate-fade-up">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-champagne-dark">Owner Catalogue Studio</span>
+          <h3 class="font-serif text-2xl font-bold text-burgundy">Add New Ornament</h3>
+        </div>
+        <button onclick="closeModal('add-product-modal')" aria-label="Close" class="w-9 h-9 rounded-full bg-stone-100 text-charcoal flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleAddProduct(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-charcoal mb-1">Ornament Title *</label>
+          <input id="new-prod-name" type="text" required placeholder="e.g., Royal Temple Choker Necklace" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm focus:outline-none focus:border-burgundy" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-charcoal mb-1">Category *</label>
+            <select id="new-prod-category" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm bg-white focus:outline-none focus:border-burgundy">
+              <option value="Necklaces">Necklaces</option>
+              <option value="Bangles & Kada">Bangles & Kada</option>
+              <option value="Earrings">Earrings</option>
+              <option value="Rings">Rings</option>
+              <option value="Mangalsutra">Mangalsutra</option>
+              <option value="Silverware">Silverware</option>
+              <option value="Bridal">Bridal</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-charcoal mb-1">Metal *</label>
+            <select id="new-prod-metal" oninput="updateAdminPricePreview()" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm bg-white focus:outline-none focus:border-burgundy">
+              <option value="Gold">Gold</option>
+              <option value="Silver">Silver</option>
+              <option value="Silver 925">Silver 925</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-charcoal mb-1">Net Weight (grams) *</label>
+            <input id="new-prod-weight" type="number" step="0.01" min="0.1" required placeholder="14.50" oninput="updateAdminPricePreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm focus:outline-none focus:border-burgundy" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-charcoal mb-1">SKU Code</label>
+            <input id="new-prod-sku" type="text" placeholder="NJ-109" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm focus:outline-none focus:border-burgundy" />
+          </div>
+        </div>
+
+        <!-- Live Price Range Preview -->
+        <div class="bg-cream rounded-2xl p-3 border border-burgundy/15 flex items-center justify-between">
+          <span class="text-xs font-semibold text-stone-600">Estimated Price Range</span>
+          <span id="admin-price-preview" class="text-sm font-bold text-burgundy">₹0 to ₹0</span>
+        </div>
+
+        <!-- Visual Preset Selector + Ornament & Optional Model Photo Upload -->
+        <div>
+          <label class="block text-xs font-bold text-charcoal mb-1">Visual Preset</label>
+          <div id="visual-preset-list" class="grid grid-cols-4 gap-2 mb-2.5"></div>
+
+          <label class="block text-xs font-bold text-charcoal mb-1">Ornament Photo Upload / URL</label>
+          <input id="new-prod-file" type="file" accept="image/*" onchange="handleImageUpload(event)" class="w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-burgundy/10 file:text-burgundy mb-2" />
+          <input id="new-prod-image" type="url" placeholder="Or paste ornament image URL (optional)" oninput="selectedPresetUrl = this.value.trim()" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-xs focus:outline-none focus:border-burgundy mb-2.5" />
+
+          <label class="block text-xs font-bold text-charcoal mb-1">Model Reference Photo (Optional)</label>
+          <input id="new-prod-model-file" type="file" accept="image/*" onchange="handleModelImageUpload(event)" class="w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-champagne/20 file:text-burgundy" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-charcoal mb-1">Design Notes</label>
+          <textarea id="new-prod-desc" rows="2" placeholder="Handcrafted finish, adjustable clasp, ideal for festive wear..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-xs focus:outline-none focus:border-burgundy"></textarea>
+        </div>
+
+        <button type="submit" class="gpu-btn w-full py-3 rounded-xl bg-burgundy text-white text-xs font-bold shadow-sm">
+          Publish to Catalogue
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 6: WHATSAPP DESK SHEET (+91 70201 40155) ==================== -->
+  <div id="whatsapp-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 animate-fade-up">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-lg shadow-xs">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+          <div>
+            <span id="wa-modal-subtitle" class="text-[10px] font-bold uppercase tracking-widest text-emerald-700">WhatsApp Desk</span>
+            <h3 class="font-serif text-xl font-bold text-charcoal leading-tight">+91 70201 40155</h3>
+          </div>
+        </div>
+        <button onclick="closeModal('whatsapp-modal')" aria-label="Close" class="w-9 h-9 rounded-full bg-stone-100 text-charcoal flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-3 text-xs text-emerald-900 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-emerald-600 shrink-0"></i>
+        <span>Your message has been copied! Send it directly to <strong>+91 70201 40155</strong> on WhatsApp.</span>
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1">Inquiry Message</label>
+        <textarea id="wa-modal-message" rows="4" readonly class="w-full p-3 rounded-2xl bg-cream border border-burgundy/15 text-xs text-charcoal leading-relaxed focus:outline-none"></textarea>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button
+          type="button"
+          onclick="copyWhatsAppModalText()"
+          class="gpu-btn py-3 px-4 rounded-xl border border-burgundy text-burgundy font-semibold text-xs flex items-center justify-center gap-2">
+          <i class="fa-regular fa-copy"></i>
+          Copy Again
+        </button>
+        <a
+          id="wa-modal-direct-link"
+          href="https://api.whatsapp.com/send?phone=917020140155"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="gpu-btn py-3 px-4 rounded-xl bg-emerald-600 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-sm">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          Open WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-burgundy-dark text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg border border-champagne/30 whitespace-nowrap"></div>
+
+  <script>
+    const SHOWROOM_WHATSAPP_NUMBER = '917020140155';
+    const DEFAULT_OWNER_PIN = '230104';
+
+    /* Default Showroom Live Rates (per 10 grams) */
+    const DEFAULT_RATES = {
+      gold10g: 78500,
+      silver10g: 940,
+      silver925_10g: 1100
+    };
+
+    /* Visual Presets for Quick Ornament Creation */
+    const VISUAL_PRESETS = [
+      {
+        label: 'Necklace',
+        url: 'https://images.unsplash.com/photo-1601121141799-c70a18722766?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        label: 'Kada',
+        url: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        label: 'Earrings',
+        url: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        label: 'Silverware',
+        url: 'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    /* Curated Catalogue Items with Ornament & On-Model Reference Photos */
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'nj-1',
+        sku: 'NJ-101',
+        name: 'Rajwada Heritage Bridal Haar',
+        category: 'Bridal',
+        metal: 'Gold',
+        weight: 42.60,
+        inStock: true,
+        image: 'https://images.unsplash.com/photo-1601121141799-c70a18722766?auto=format&fit=crop&w=800&q=80',
+        modelImage: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80',
+        description: 'Intricately handcrafted traditional Gold bridal haar featuring delicate filigree motifs and timeless Chopda heirloom artistry.'
+      },
+      {
+        id: 'nj-2',
+        sku: 'NJ-102',
+        name: 'Signature Screw Lock Kada Pair',
+        category: 'Bangles & Kada',
+        metal: 'Gold',
+        weight: 28.40,
+        inStock: true,
+        image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80',
+        modelImage: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80',
+        description: 'Sleek modern screw-lock oval kada pair in radiant Gold with mirror-polished finish for everyday luxury and festive elegance.'
+      },
+      {
+        id: 'nj-3',
+        sku: 'NJ-103',
+        name: 'Khandesh Vati Double-Chain Mangalsutra',
+        category: 'Mangalsutra',
+        metal: 'Gold',
+        weight: 18.25,
+        inStock: true,
+        image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80',
+        modelImage: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=80',
+        description: 'Classic double-strand black bead mangalsutra anchored by traditional twin vati cups and fine Gold granulation work.'
+      },
+      {
+        id: 'nj-4',
+        sku: 'NJ-104',
+        name: 'Mayur Nakshi Temple Jhumkas',
+        category: 'Earrings',
+        metal: 'Gold',
+        weight: 12.80,
+        inStock: true,
+        image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80',
+        modelImage: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80',
+        description: 'Hand-embossed peacock dome jhumkas with suspended Gold droplets and secure screw-back posts.'
+      },
+      {
+        id: 'nj-5',
+        sku: 'NJ-105',
+        name: 'Ashtalakshmi Pooja Thali & Kalash Set',
+        category: 'Silverware',
+        metal: 'Silver',
+        weight: 340.00,
+        inStock: true,
+        image: 'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=800&q=80',
+        modelImage: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80',
+        description: 'Heavy-gauge pure Silver ceremonial pooja thali complete with engraved kalash, kumkum dibbi, and diya.'
+      },
+      {
+        id: 'nj-6',
+        sku: 'NJ-106',
+        name: 'Solitaire Halo Charm Bracelet',
+        category: 'Bangles & Kada',
+        metal: 'Silver 925',
+        weight: 14.50,
+        inStock: true,
+        image: 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=800&q=80',
+        modelImage: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80',
+        description: 'Fine Silver 925 tennis link bracelet with sparkling stone stations and adjustable clasp.'
+      },
+      {
+        id: 'nj-7',
+        sku: 'NJ-107',
+        name: 'Royal Floral Cocktail Ring',
+        category: 'Rings',
+        metal: 'Gold',
+        weight: 7.45,
+        inStock: true,
+        image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80',
+        modelImage: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80',
+        description: 'Statement floral Gold ring with comfortable inner band sizing and hand-set stones.'
+      },
+      {
+        id: 'nj-8',
+        sku: 'NJ-108',
+        name: 'Delicate Layered Choker Necklace',
+        category: 'Necklaces',
+        metal: 'Gold',
+        weight: 16.90,
+        inStock: false,
+        image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80',
+        modelImage: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80',
+        description: 'Lightweight contemporary Gold choker crafted with articulated floral links for festive styling.'
+      }
+    ];
+
+    const CATEGORIES = [
+      { name: 'All', icon: 'fa-sparkles', subtitle: 'Complete Collection' },
+      { name: 'Necklaces', icon: 'fa-gem', subtitle: 'Chokers & Haars' },
+      { name: 'Bangles & Kada', icon: 'fa-circle-notch', subtitle: 'Screw Kada & Patli' },
+      { name: 'Earrings', icon: 'fa-star', subtitle: 'Jhumkas & Studs' },
+      { name: 'Rings', icon: 'fa-ring', subtitle: 'Solitaire & Cocktail' },
+      { name: 'Mangalsutra', icon: 'fa-heart', subtitle: 'Heritage & Modern' },
+      { name: 'Silverware', icon: 'fa-bowl-rice', subtitle: 'Pooja & Gifting' },
+      { name: 'Bridal', icon: 'fa-crown', subtitle: 'Wedding Trousseau' }
+    ];
+
+    const OUTFIT_STYLES = {
+      'Traditional Silk': 'Styled with a rich Paithani silk saree & warm festive lighting',
+      'Bridal Look': 'Styled with a crimson bridal lehenga & ceremonial gold accents',
+      'Modern Wear': 'Styled with a contemporary pastel evening silhouette'
+    };
+
+    let selectedPresetUrl = VISUAL_PRESETS[0].url;
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+
+    /* Load and normalize persisted state from localStorage */
+    function loadNormalizedState() {
+      let savedRates = DEFAULT_RATES;
+      try {
+        const parsedRates = JSON.parse(localStorage.getItem('nj_catalogue_rates_v2'));
+        if (parsedRates && parsedRates.gold10g && parsedRates.silver10g && parsedRates.silver925_10g) {
+          savedRates = parsedRates;
+        }
+      } catch (e) {
+        savedRates = DEFAULT_RATES;
+      }
+
+      let savedProducts = DEFAULT_PRODUCTS;
+      try {
+        const parsedProds = JSON.parse(localStorage.getItem('nj_catalogue_products_v2'));
+        if (Array.isArray(parsedProds) && parsedProds.length > 0) {
+          savedProducts = parsedProds.map(item => {
+            let cleanMetal = 'Gold';
+            if (item.metal === 'Silver 925') cleanMetal = 'Silver 925';
+            else if (item.metal === 'Silver') cleanMetal = 'Silver';
+            return {
+              ...item,
+              metal: cleanMetal,
+              modelImage: item.modelImage || 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80'
+            };
+          });
+        }
+      } catch (e) {
+        savedProducts = DEFAULT_PRODUCTS;
+      }
+
+      let savedWish = ['nj-1', 'nj-2'];
+      try {
+        const parsedWish = JSON.parse(localStorage.getItem('nj_catalogue_wishlist_v2'));
+        if (Array.isArray(parsedWish)) {
+          savedWish = parsedWish;
+        }
+      } catch (e) {
+        savedWish = ['nj-1', 'nj-2'];
+      }
+
+      let savedPin = DEFAULT_OWNER_PIN;
+      try {
+        const storedPin = localStorage.getItem('nj_catalogue_owner_pin_v2');
+        if (storedPin && /^\d{4,6}$/.test(storedPin)) {
+          savedPin = storedPin;
+        }
+      } catch (e) {
+        savedPin = DEFAULT_OWNER_PIN;
+      }
+
+      return {
+        rates: savedRates,
+        products: savedProducts,
+        wishlist: savedWish,
+        ownerPin: savedPin,
+        activeCategory: 'All',
+        activeTab: 'home',
+        searchQuery: '',
+        shopMode: false,
+        selectedProductId: null,
+        modalViewMode: 'ornament',
+        selectedOutfit: 'Traditional Silk',
+        uploadedImageBase64: null,
+        uploadedModelBase64: null
+      };
+    }
+
+    let state = loadNormalizedState();
+
+    /* Format currency in Indian Rupees */
+    function formatINR(num) {
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    /* Get per-gram metal rate from per-10g showroom board rate */
+    function getRatePerGram(metal) {
+      if (metal === 'Silver 925') return Number(state.rates.silver925_10g) / 10;
+      if (metal === 'Silver') return Number(state.rates.silver10g) / 10;
+      return Number(state.rates.gold10g) / 10;
+    }
+
+    /* Compute 8% lower and 12% upper price range */
+    function calculatePriceRange(product) {
+      const ratePerGram = getRatePerGram(product.metal);
+      const metalValue = Number(product.weight) * ratePerGram;
+      const minEstimate = Math.round(metalValue * 1.08);
+      const maxEstimate = Math.round(metalValue * 1.12);
+      return {
+        ratePerGram,
+        metalValue,
+        minEstimate,
+        maxEstimate
+      };
+    }
+
+    /* Show toast notification */
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    /* Copy text reliably to clipboard (works inside mobile WebViews & iframes) */
+    function copyTextToClipboard(text) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      } catch (e) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+      }
+    }
+
+    /* Build WhatsApp API URL for +91 70201 40155 */
+    function buildWhatsAppUrl(message) {
+      return `https://api.whatsapp.com/send?phone=${SHOWROOM_WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}`;
+    }
+
+    /* Trigger WhatsApp Flow: copies message, opens WhatsApp sheet, and attempts direct app launch */
+    function triggerWhatsAppFlow(message, titleLabel) {
+      copyTextToClipboard(message);
+      const waUrl = buildWhatsAppUrl(message);
+
+      document.getElementById('wa-modal-subtitle').textContent = titleLabel || 'WhatsApp Desk';
+      document.getElementById('wa-modal-message').value = message;
+      document.getElementById('wa-modal-direct-link').setAttribute('href', waUrl);
+      document.getElementById('whatsapp-modal').classList.remove('hidden');
+
+      showToast('Copied message for +91 70201 40155');
+    }
+
+    function copyWhatsAppModalText() {
+      const msg = document.getElementById('wa-modal-message').value;
+      copyTextToClipboard(msg);
+      showToast('Message copied to clipboard');
+    }
+
+    /* Sync live rate tickers, rates tab, and shortlist badges */
+    function updateRatesUI() {
+      document.getElementById('ticker-gold').textContent = formatINR(state.rates.gold10g);
+      document.getElementById('ticker-silver').textContent = formatINR(state.rates.silver10g);
+      document.getElementById('ticker-silver925').textContent = formatINR(state.rates.silver925_10g);
+
+      document.getElementById('rates-tab-gold').textContent = formatINR(state.rates.gold10g);
+      document.getElementById('rates-tab-silver').textContent = formatINR(state.rates.silver10g);
+      document.getElementById('rates-tab-silver925').textContent = formatINR(state.rates.silver925_10g);
+
+      updateWeightEstimator();
+
+      const count = state.wishlist.length;
+      document.getElementById('header-wish-badge').textContent = count;
+      const navBadge = document.getElementById('nav-wish-badge');
+      if (count > 0) {
+        navBadge.textContent = count;
+        navBadge.classList.remove('hidden');
+      } else {
+        navBadge.classList.add('hidden');
+      }
+    }
+
+    /* Update Quick Weight Price Estimator in Rates Tab */
+    function updateWeightEstimator() {
+      const metalEl = document.getElementById('estimator-metal');
+      const weightEl = document.getElementById('estimator-weight');
+      const outputEl = document.getElementById('estimator-output');
+      if (!metalEl || !weightEl || !outputEl) return;
+
+      const metal = metalEl.value;
+      const weight = Math.max(0, Number(weightEl.value) || 0);
+      const { minEstimate, maxEstimate } = calculatePriceRange({ metal, weight });
+      outputEl.textContent = `${formatINR(minEstimate)} to ${formatINR(maxEstimate)}`;
+    }
+
+    /* Render horizontal category pills */
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = state.activeCategory === cat.name;
+        return `
+          <button
+            onclick="filterByCategory('${cat.name}')"
+            class="gpu-btn px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap border transition ${
+              active
+                ? 'bg-burgundy text-white border-burgundy shadow-xs'
+                : 'bg-white/95 text-charcoal border-burgundy/15 hover:border-burgundy/40'
+            }">
+            ${cat.name}
+          </button>
+        `;
+      }).join('');
+    }
+
+    /* Render Collections Quick Jump in Rates Tab */
+    function renderCategoriesDirectory() {
+      const grid = document.getElementById('categories-directory-grid');
+      grid.innerHTML = CATEGORIES.filter(c => c.name !== 'All').map(cat => {
+        const count = state.products.filter(p => p.category === cat.name).length;
+        return `
+          <button
+            onclick="filterByCategory('${cat.name}'); switchTab('home');"
+            class="gpu-btn bg-cream/90 rounded-2xl p-3.5 border border-burgundy/15 text-left flex flex-col justify-between gap-2">
+            <div class="w-9 h-9 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center text-sm">
+              <i class="fa-solid ${cat.icon}"></i>
+            </div>
+            <div>
+              <h4 class="font-serif text-base font-bold text-burgundy leading-tight">${cat.name}</h4>
+              <p class="text-[10px] font-bold text-champagne-dark mt-0.5 uppercase tracking-wider">${count} Design${count === 1 ? '' : 's'}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /* Build single product card markup with quick On Model reference button */
+    function createProductCardHTML(p) {
+      const isSaved = state.wishlist.includes(p.id);
+      const { minEstimate, maxEstimate } = calculatePriceRange(p);
+      const metalBadgeClass = p.metal === 'Gold'
+        ? 'bg-amber-50 text-amber-900 border-amber-200'
+        : (p.metal === 'Silver 925'
+            ? 'bg-slate-100 text-slate-800 border-slate-300'
+            : 'bg-stone-100 text-stone-800 border-stone-200');
+
+      return `
+        <div class="product-card-opt glass-card rounded-2xl overflow-hidden border border-burgundy/10 shadow-card flex flex-col justify-between group">
+          <div class="relative aspect-square bg-stone-100 overflow-hidden cursor-pointer" onclick="openProductModal('${p.id}', 'ornament')">
+            <img
+              src="${p.image}"
+              alt="${p.name}"
+              loading="lazy"
+              decoding="async"
+              onerror="this.src='https://placehold.co/500x500/FAF7F2/5A1424?text=Nakshatra+Jewellers'"
+              class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-70"></div>
+
+            <div class="absolute top-2.5 left-2.5 flex flex-col gap-1">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${metalBadgeClass} shadow-2xs">
+                ${p.metal}
+              </span>
+              ${!p.inStock ? '<span class="text-[9px] font-semibold px-2 py-0.5 rounded-full bg-burgundy text-white">Made to Order</span>' : ''}
+            </div>
+
+            <button
+              onclick="event.stopPropagation(); toggleWishlist('${p.id}', this)"
+              aria-label="Save to shortlist"
+              class="gpu-btn absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/95 flex items-center justify-center shadow-sm">
+              <i class="${isSaved ? 'fa-solid text-rose-600' : 'fa-regular text-stone-600'} fa-heart text-sm"></i>
+            </button>
+
+            <div class="absolute bottom-2 inset-x-2 flex items-center justify-between gap-1">
+              <span class="bg-black/65 text-white text-[10px] font-medium px-2 py-0.5 rounded-md">
+                ${Number(p.weight).toFixed(2)} g
+              </span>
+              <button
+                type="button"
+                onclick="event.stopPropagation(); openProductModal('${p.id}', 'model')"
+                class="gpu-btn bg-white/95 hover:bg-white text-burgundy text-[10px] font-bold px-2 py-0.5 rounded-md shadow-xs flex items-center gap-1">
+                <i class="fa-solid fa-wand-magic-sparkles text-[9px]"></i>
+                On Model
+              </button>
+            </div>
+          </div>
+
+          <div class="p-3 flex-1 flex flex-col justify-between">
+            <div class="cursor-pointer" onclick="openProductModal('${p.id}', 'ornament')">
+              <p class="text-[10px] text-stone-400 uppercase tracking-wider font-semibold">${p.sku}</p>
+              <h3 class="text-xs sm:text-sm font-semibold text-charcoal line-clamp-2 mt-0.5 leading-snug">${p.name}</h3>
+            </div>
+
+            <div class="mt-2.5 pt-2 border-t border-stone-100">
+              <p class="text-[10px] text-stone-400 font-medium mb-0.5">Estimated Price Range</p>
+              <p class="text-xs sm:text-[13px] font-bold text-burgundy leading-tight">
+                ${formatINR(minEstimate)} <span class="font-normal text-stone-400">to</span> ${formatINR(maxEstimate)}
+              </p>
+
+              ${state.shopMode ? `
+                <div class="mt-2 pt-2 border-t border-dashed border-burgundy/20 flex items-center justify-between gap-1">
+                  <button onclick="toggleStock('${p.id}')" class="text-[10px] font-semibold px-2 py-1 rounded-md ${p.inStock ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}">
+                    ${p.inStock ? 'In Stock' : 'On Order'}
+                  </button>
+                  <button onclick="deleteProduct('${p.id}')" aria-label="Delete item" class="text-[10px] font-semibold px-2 py-1 rounded-md bg-rose-50 text-rose-700">
+                    <i class="fa-solid fa-trash-can"></i>
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* Render 2-Column Mobile Product Grid */
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const emptyState = document.getElementById('empty-state');
+      const countEl = document.getElementById('product-count');
+      const query = state.searchQuery.trim().toLowerCase();
+
+      const filtered = state.products.filter(p => {
+        const matchesCat = state.activeCategory === 'All' || p.category === state.activeCategory;
+        const matchesSearch = !query ||
+          p.name.toLowerCase().includes(query) ||
+          p.sku.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query) ||
+          p.metal.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      countEl.textContent = `${filtered.length} design${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(p => createProductCardHTML(p)).join('');
+    }
+
+    /* Render Saved Shortlist Tab */
+    function renderWishlist() {
+      const grid = document.getElementById('wishlist-grid');
+      const emptyEl = document.getElementById('wishlist-empty');
+      const shareBtn = document.getElementById('share-wishlist-btn');
+      const savedItems = state.products.filter(p => state.wishlist.includes(p.id));
+
+      if (savedItems.length === 0) {
+        grid.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        shareBtn.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      shareBtn.classList.remove('hidden');
+      grid.innerHTML = savedItems.map(p => createProductCardHTML(p)).join('');
+    }
+
+    /* Toggle Wishlist Item */
+    function toggleWishlist(id, btnEl) {
+      const idx = state.wishlist.indexOf(id);
+      if (idx === -1) {
+        state.wishlist.push(id);
+        showToast('Saved to your shortlist');
+      } else {
+        state.wishlist.splice(idx, 1);
+        showToast('Removed from shortlist');
+      }
+      if (btnEl) {
+        btnEl.classList.remove('heart-pop');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('heart-pop');
+      }
+      localStorage.setItem('nj_catalogue_wishlist_v2', JSON.stringify(state.wishlist));
+      updateRatesUI();
+      renderProducts();
+      renderWishlist();
+    }
+
+    /* Share entire shortlist via WhatsApp (+91 70201 40155) */
+    function shareWishlistWhatsApp() {
+      const savedItems = state.products.filter(p => state.wishlist.includes(p.id));
+      if (savedItems.length === 0) return;
+
+      const lines = savedItems.map((p, i) => {
+        const { minEstimate, maxEstimate } = calculatePriceRange(p);
+        return `${i + 1}. *${p.name}* (${p.sku}) — ${p.metal}, ${Number(p.weight).toFixed(2)} g | ${formatINR(minEstimate)} to ${formatINR(maxEstimate)}`;
+      }).join('\n');
+
+      const rawMessage = `Namaste Nakshatra Jewellers (Chopda),\nI have shortlisted these designs from your catalogue:\n\n${lines}\n\nPlease share availability for a showroom visit.`;
+      triggerWhatsAppFlow(rawMessage, 'Shortlist Inquiry');
+    }
+
+    /* Switch between Ornament & On-Model view inside Quick View modal */
+    function setModalViewMode(mode) {
+      state.modalViewMode = mode;
+      if (state.selectedProductId) {
+        openProductModal(state.selectedProductId, mode);
+      }
+    }
+
+    /* Switch outfit styling preset on Model view */
+    function setModalOutfit(outfitName) {
+      state.selectedOutfit = outfitName;
+      if (state.selectedProductId) {
+        openProductModal(state.selectedProductId, 'model');
+      }
+    }
+
+    /* Trigger Ornament Inquiry on WhatsApp */
+    function inquireProductWhatsApp(productId) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product) return;
+      const { minEstimate, maxEstimate } = calculatePriceRange(product);
+      const rawMessage = `Namaste Nakshatra Jewellers (Chopda),\nI am interested in:\n*${product.name}* (${product.sku})\n• Metal: ${product.metal}\n• Net Weight: ${Number(product.weight).toFixed(2)} g\n• Estimated Price Range: ${formatINR(minEstimate)} to ${formatINR(maxEstimate)}\nPlease share availability and showroom viewing details.`;
+      triggerWhatsAppFlow(rawMessage, `${product.sku} Inquiry`);
+    }
+
+    /* Open Product Quick View Drawer with Ornament / On Model Toggle */
+    function openProductModal(id, viewMode = 'ornament') {
+      const product = state.products.find(p => p.id === id);
+      if (!product) return;
+      state.selectedProductId = id;
+      state.modalViewMode = viewMode;
+
+      const isSaved = state.wishlist.includes(id);
+      const { ratePerGram, minEstimate, maxEstimate } = calculatePriceRange(product);
+      const isModelView = viewMode === 'model';
+      const displayImg = isModelView
+        ? (product.modelImage || 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80')
+        : product.image;
+
+      document.getElementById('product-modal-content').innerHTML = `
+        <div class="relative aspect-square sm:aspect-[4/3] bg-stone-100">
+          <img
+            src="${displayImg}"
+            alt="${product.name}"
+            onerror="this.src='https://placehold.co/600x600/FAF7F2/5A1424?text=Nakshatra+Jewellers'"
+            class="w-full h-full object-cover" />
+
+          <!-- Top-Left Ornament / On Model Toggle Pill -->
+          <div class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-xs p-1 rounded-full shadow-md flex items-center gap-1 border border-burgundy/15">
+            <button
+              type="button"
+              onclick="setModalViewMode('ornament')"
+              class="px-3 py-1 rounded-full text-[11px] font-bold transition ${
+                !isModelView ? 'bg-burgundy text-white' : 'text-charcoal hover:text-burgundy'
+              }">
+              Ornament
+            </button>
+            <button
+              type="button"
+              onclick="setModalViewMode('model')"
+              class="px-3 py-1 rounded-full text-[11px] font-bold transition flex items-center gap-1 ${
+                isModelView ? 'bg-burgundy text-white' : 'text-charcoal hover:text-burgundy'
+              }">
+              <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
+              On Model
+            </button>
+          </div>
+
+          <button
+            onclick="closeModal('product-modal')"
+            aria-label="Close"
+            class="gpu-btn absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/95 text-charcoal flex items-center justify-center shadow-md">
+            <i class="fa-solid fa-xmark text-base"></i>
+          </button>
+
+          <span class="absolute bottom-3 left-3.5 bg-burgundy text-white text-[11px] font-semibold px-3 py-1 rounded-full shadow-sm">
+            ${product.metal} • ${product.inStock ? 'Ready in Showroom' : 'Made to Order'}
+          </span>
+        </div>
+
+        ${isModelView ? `
+          <div class="bg-cream px-5 py-3 border-b border-burgundy/10 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-champagne-dark">
+                <i class="fa-solid fa-sparkles mr-1"></i>Model Styling Reference
+              </span>
+              <span class="text-[10px] text-stone-500">${product.sku}</span>
+            </div>
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              ${Object.keys(OUTFIT_STYLES).map(styleName => `
+                <button
+                  type="button"
+                  onclick="setModalOutfit('${styleName}')"
+                  class="px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap border transition ${
+                    state.selectedOutfit === styleName
+                      ? 'bg-burgundy text-white border-burgundy'
+                      : 'bg-white text-charcoal border-burgundy/15'
+                  }">
+                  ${styleName}
+                </button>
+              `).join('')}
+            </div>
+            <p class="text-[11px] text-stone-600">${OUTFIT_STYLES[state.selectedOutfit]}</p>
+          </div>
+        ` : ''}
+
+        <div class="p-5 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-bold tracking-wider uppercase text-champagne-dark">${product.category} • ${product.sku}</p>
+              <h2 class="font-serif text-2xl font-bold text-charcoal leading-tight mt-0.5">${product.name}</h2>
+            </div>
+            <button
+              onclick="toggleWishlist('${product.id}', this); openProductModal('${product.id}', '${viewMode}')"
+              aria-label="Toggle shortlist"
+              class="gpu-btn w-10 h-10 rounded-full border border-stone-200 flex items-center justify-center shrink-0">
+              <i class="${isSaved ? 'fa-solid text-rose-600' : 'fa-regular text-stone-600'} fa-heart text-base"></i>
+            </button>
+          </div>
+
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${product.description}</p>
+
+          <div class="bg-cream rounded-2xl p-4 border border-burgundy/10 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-stone-500">Metal & Net Weight</span>
+              <span class="font-semibold text-charcoal">${product.metal} • ${Number(product.weight).toFixed(2)} g</span>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-stone-500">Applicable Metal Rate</span>
+              <span class="font-semibold text-charcoal">${formatINR(ratePerGram)} / g</span>
+            </div>
+            <div class="pt-2.5 border-t border-burgundy/10 flex items-center justify-between">
+              <span class="text-xs font-semibold text-stone-600">Estimated Price Range</span>
+              <span class="text-base sm:text-lg font-bold text-burgundy">
+                ${formatINR(minEstimate)} <span class="font-normal text-stone-400 text-xs">to</span> ${formatINR(maxEstimate)}
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button
+              onclick="toggleWishlist('${product.id}', this); openProductModal('${product.id}', '${viewMode}')"
+              class="gpu-btn py-3 px-4 rounded-xl border border-burgundy text-burgundy font-semibold text-xs flex items-center justify-center gap-2">
+              <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+              ${isSaved ? 'Saved in Shortlist' : 'Add to Shortlist'}
+            </button>
+            <button
+              type="button"
+              onclick="inquireProductWhatsApp('${product.id}')"
+              class="gpu-btn py-3 px-4 rounded-xl bg-burgundy text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-sm">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+              Inquire / Book
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('product-modal').classList.remove('hidden');
+    }
+
+    /* Filter and Search Handlers */
+    function filterByCategory(category) {
+      state.activeCategory = category;
+      renderCategoryPills();
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val;
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (val.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      if (state.activeTab !== 'home') {
+        switchTab('home');
+      }
+      renderProducts();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      handleSearch('');
+    }
+
+    function resetFilters() {
+      state.activeCategory = 'All';
+      clearSearch();
+      renderCategoryPills();
+      renderProducts();
+    }
+
+    /* Switch 4-Tab Bottom Navigation */
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['home', 'rates', 'wishlist', 'showroom'].forEach(t => {
+        const el = document.getElementById(`tab-${t}`);
+        if (t === tabName) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-nav') === tabName;
+        if (isTarget) {
+          btn.classList.remove('text-stone-400', 'font-medium');
+          btn.classList.add('text-burgundy', 'font-bold');
+        } else {
+          btn.classList.remove('text-burgundy', 'font-bold');
+          btn.classList.add('text-stone-400', 'font-medium');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* Hidden 5-Tap Gesture on Brand Logo to Open Owner PIN Modal */
+    function handleSecretLogoTap() {
+      if (state.shopMode) {
+        showToast('Owner Mode is already active');
+        return;
+      }
+      secretTapCount += 1;
+      clearTimeout(secretTapTimer);
+      secretTapTimer = setTimeout(() => {
+        secretTapCount = 0;
+      }, 1500);
+
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        const pinInput = document.getElementById('owner-pin-input');
+        const errMsg = document.getElementById('pin-error-msg');
+        pinInput.value = '';
+        errMsg.classList.add('hidden');
+        document.getElementById('pin-modal').classList.remove('hidden');
+        setTimeout(() => pinInput.focus(), 50);
+      }
+    }
+
+    /* Sync Owner Mode admin bar & edit controls */
+    function syncOwnerModeUI() {
+      const bar = document.getElementById('owner-admin-bar');
+      const ratesEditBtn = document.getElementById('rates-tab-edit-btn');
+
+      if (state.shopMode) {
+        bar.classList.remove('hidden');
+        if (ratesEditBtn) ratesEditBtn.classList.remove('hidden');
+      } else {
+        bar.classList.add('hidden');
+        if (ratesEditBtn) ratesEditBtn.classList.add('hidden');
+      }
+      renderProducts();
+      renderWishlist();
+    }
+
+    function lockOwnerMode() {
+      state.shopMode = false;
+      syncOwnerModeUI();
+      showToast('Owner Mode Locked');
+    }
+
+    /* Verify Owner PIN (230104) */
+    function verifyOwnerPin(event) {
+      event.preventDefault();
+      const enteredPin = document.getElementById('owner-pin-input').value.trim();
+      const errMsg = document.getElementById('pin-error-msg');
+
+      if (enteredPin === state.ownerPin) {
+        state.shopMode = true;
+        closeModal('pin-modal');
+        syncOwnerModeUI();
+        showToast('Owner Showroom Mode Unlocked');
+      } else {
+        errMsg.classList.remove('hidden');
+      }
+    }
+
+    /* Open PIN Settings Modal */
+    function openPinSettingsModal() {
+      document.getElementById('new-owner-pin-input').value = '';
+      document.getElementById('pin-settings-modal').classList.remove('hidden');
+    }
+
+    /* Save Updated Owner PIN */
+    function saveNewOwnerPin(event) {
+      event.preventDefault();
+      const nextPin = document.getElementById('new-owner-pin-input').value.trim();
+      if (!/^\d{4,6}$/.test(nextPin)) {
+        showToast('Enter a 4 to 6 digit numeric PIN');
+        return;
+      }
+      state.ownerPin = nextPin;
+      localStorage.setItem('nj_catalogue_owner_pin_v2', nextPin);
+      closeModal('pin-settings-modal');
+      showToast('Owner PIN updated');
+    }
+
+    /* Live Rates Modal Controls */
+    function openRatesModal() {
+      document.getElementById('input-rate-gold').value = state.rates.gold10g;
+      document.getElementById('input-rate-silver').value = state.rates.silver10g;
+      document.getElementById('input-rate-silver925').value = state.rates.silver925_10g;
+      document.getElementById('rates-modal').classList.remove('hidden');
+    }
+
+    function saveRates() {
+      const gold = Number(document.getElementById('input-rate-gold').value);
+      const silver = Number(document.getElementById('input-rate-silver').value);
+      const silver925 = Number(document.getElementById('input-rate-silver925').value);
+
+      if (gold > 0) state.rates.gold10g = gold;
+      if (silver > 0) state.rates.silver10g = silver;
+      if (silver925 > 0) state.rates.silver925_10g = silver925;
+
+      localStorage.setItem('nj_catalogue_rates_v2', JSON.stringify(state.rates));
+      updateRatesUI();
+      renderProducts();
+      renderWishlist();
+      closeModal('rates-modal');
+      showToast('Live showroom rates updated');
+    }
+
+    /* Render Visual Preset Buttons in Add Ornament Modal */
+    function renderVisualPresets() {
+      const container = document.getElementById('visual-preset-list');
+      if (!container) return;
+
+      container.innerHTML = VISUAL_PRESETS.map((preset, idx) => {
+        const isSelected = !state.uploadedImageBase64 && selectedPresetUrl === preset.url && !document.getElementById('new-prod-image')?.value.trim();
+        return `
+          <button
+            type="button"
+            onclick="selectVisualPreset(${idx})"
+            class="gpu-btn rounded-xl border p-1.5 text-center transition ${
+              isSelected
+                ? 'border-burgundy bg-burgundy/10 text-burgundy font-bold'
+                : 'border-stone-200 bg-cream text-stone-600 font-medium'
+            }">
+            <img src="${preset.url}" alt="${preset.label}" onerror="this.src='https://placehold.co/120x120/FAF7F2/5A1424?text=NJ'" class="w-full h-11 object-cover rounded-lg mb-1" />
+            <span class="text-[10px] block truncate">${preset.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectVisualPreset(index) {
+      const preset = VISUAL_PRESETS[index];
+      if (!preset) return;
+      state.uploadedImageBase64 = null;
+      selectedPresetUrl = preset.url;
+      document.getElementById('new-prod-image').value = '';
+      const fileInput = document.getElementById('new-prod-file');
+      if (fileInput) fileInput.value = '';
+      renderVisualPresets();
+    }
+
+    /* Add Product Modal & Owner Stock Management */
+    function openAddProductModal() {
+      state.uploadedImageBase64 = null;
+      state.uploadedModelBase64 = null;
+      selectedPresetUrl = VISUAL_PRESETS[0].url;
+      document.getElementById('new-prod-name').value = '';
+      document.getElementById('new-prod-weight').value = '';
+      document.getElementById('new-prod-sku').value = 'NJ-' + (101 + state.products.length);
+      document.getElementById('new-prod-image').value = '';
+      document.getElementById('new-prod-desc').value = '';
+      const fileInput = document.getElementById('new-prod-file');
+      if (fileInput) fileInput.value = '';
+      const modelFileInput = document.getElementById('new-prod-model-file');
+      if (modelFileInput) modelFileInput.value = '';
+      document.getElementById('admin-price-preview').textContent = '₹0 to ₹0';
+      renderVisualPresets();
+      document.getElementById('add-product-modal').classList.remove('hidden');
+    }
+
+    function updateAdminPricePreview() {
+      const metal = document.getElementById('new-prod-metal').value;
+      const weight = Number(document.getElementById('new-prod-weight').value) || 0;
+      const { minEstimate, maxEstimate } = calculatePriceRange({ metal, weight });
+      document.getElementById('admin-price-preview').textContent = `${formatINR(minEstimate)} to ${formatINR(maxEstimate)}`;
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        state.uploadedImageBase64 = e.target.result;
+        renderVisualPresets();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleModelImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        state.uploadedModelBase64 = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleAddProduct(event) {
+      event.preventDefault();
+      const name = document.getElementById('new-prod-name').value.trim();
+      const category = document.getElementById('new-prod-category').value;
+      const metal = document.getElementById('new-prod-metal').value;
+      const weight = parseFloat(document.getElementById('new-prod-weight').value);
+      const sku = document.getElementById('new-prod-sku').value.trim() || ('NJ-' + (101 + state.products.length));
+      const urlInput = document.getElementById('new-prod-image').value.trim();
+      const desc = document.getElementById('new-prod-desc').value.trim() || `Handcrafted ${metal} piece from Nakshatra Jewellers, Chopda.`;
+
+      if (!name || isNaN(weight) || weight <= 0) return;
+
+      const finalImage = state.uploadedImageBase64 || urlInput || selectedPresetUrl || VISUAL_PRESETS[0].url;
+      const finalModelImage = state.uploadedModelBase64 || 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80';
+
+      const newProduct = {
+        id: 'nj-' + Date.now(),
+        sku,
+        name,
+        category,
+        metal,
+        weight,
+        inStock: true,
+        image: finalImage,
+        modelImage: finalModelImage,
+        description: desc
+      };
+
+      state.products.unshift(newProduct);
+      localStorage.setItem('nj_catalogue_products_v2', JSON.stringify(state.products));
+      renderCategoriesDirectory();
+      renderProducts();
+      closeModal('add-product-modal');
+      showToast('New ornament published to catalogue');
+    }
+
+    function toggleStock(id) {
+      const item = state.products.find(p => p.id === id);
+      if (!item) return;
+      item.inStock = !item.inStock;
+      localStorage.setItem('nj_catalogue_products_v2', JSON.stringify(state.products));
+      renderProducts();
+      renderWishlist();
+      showToast(item.inStock ? 'Marked In Stock' : 'Marked Made to Order');
+    }
+
+    function deleteProduct(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      state.wishlist = state.wishlist.filter(wId => wId !== id);
+      localStorage.setItem('nj_catalogue_products_v2', JSON.stringify(state.products));
+      localStorage.setItem('nj_catalogue_wishlist_v2', JSON.stringify(state.wishlist));
+      updateRatesUI();
+      renderCategoriesDirectory();
+      renderProducts();
+      renderWishlist();
+      showToast('Ornament removed from catalogue');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    /* Close modals when tapping backdrop */
+    ['product-modal', 'pin-modal', 'pin-settings-modal', 'rates-modal', 'add-product-modal', 'whatsapp-modal'].forEach(modalId => {
+      const el = document.getElementById(modalId);
+      if (el) {
+        el.addEventListener('click', function(e) {
+          if (e.target === this) closeModal(modalId);
+        }, { passive: true });
+      }
+    });
+
+    /* Initialize Application */
+    window.addEventListener('DOMContentLoaded', () => {
+      updateRatesUI();
+      renderCategoryPills();
+      renderCategoriesDirectory();
+      renderProducts();
+      renderWishlist();
+    }, { passive: true });
+  </script>
+</body>
+</html>
